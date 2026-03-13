@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Enfermería: Adulto Mayor</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f2f5; padding: 15px; }
+        .container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        h1 { color: #0056b3; text-align: center; font-size: 1.5rem; }
+        .question { margin-bottom: 20px; padding: 15px; border: 1px solid #e1e4e8; border-radius: 8px; }
+        .question p { font-weight: 600; margin-top: 0; }
+        .options { display: flex; flex-direction: column; gap: 8px; }
+        button { 
+            padding: 12px; text-align: left; border: 1px solid #ced4da; border-radius: 6px; 
+            background: #fff; cursor: pointer; transition: all 0.2s; font-size: 14px;
+        }
+        button:active { transform: scale(0.98); }
+        button.correct { background-color: #28a745 !important; color: white; border-color: #28a745; }
+        button.wrong { background-color: #dc3545 !important; color: white; border-color: #dc3545; }
+        .disabled { pointer-events: none; opacity: 0.8; }
+        #score-board { position: sticky; top: 0; background: #0056b3; color: white; padding: 10px; border-radius: 8px; text-align: center; margin-bottom: 15px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Examen: Enfermería del Adulto Mayor</h1>
+    <div id="score-board">Puntuación: 0 / 13</div>
+    <div id="quiz"></div>
+</div>
+
+<script>
+// Datos basados estrictamente en el documento proporcionado
+const quizData = [
+    { q: "1. La vejez, según la OMS, inicia generalmente a partir de:", a: "C", opts: ["50 años", "55 años", "60 años", "65 años"] },
+    { q: "2. El envejecimiento, según la OMS, es un proceso que comienza en:", a: "C", opts: ["Después de los 40 años", "La adultez", "La concepción", "La vejez"] },
+    { q: "3. Según Erik Erikson, la última etapa se caracteriza por:", a: "B", opts: ["Identidad vs confusión", "Integridad del yo vs desesperación", "Intimidad vs aislamiento", "Generatividad vs estancamiento"] },
+    { q: "4. Teoría que propone que el cuerpo envejece por uso continuo:", a: "B", opts: ["Teoría genética", "Teoría del desgaste", "Teoría de la actividad", "Teoría de la continuidad"] },
+    { q: "5. La teoría de los radicales libres sostiene que el envejecimiento se debe a:", a: "C", opts: ["Pérdida de agua", "Desgaste de órganos", "Daño celular por oxidación", "Disminución hormonal"] },
+    { q: "6. El límite de Hayflick está relacionado con:", a: "B", opts: ["Radicales libres", "Telómeros", "Metabolismo celular", "Desgaste del ADN"] },
+    { q: "7. Teoría que sostiene que el envejecimiento está predeterminado genéticamente:", a: "C", opts: ["Teoría del desgaste", "Teoría de la actividad", "Teoría programada", "Teoría de la desvinculación"] },
+    { q: "8. La teoría de la actividad afirma que:", a: "B", opts: ["Inactividad favorece envejecimiento", "Actividad favorece envejecimiento satisfactorio", "Es inevitable", "Actividad acelera envejecimiento"] },
+    { q: "9. La teoría de la desvinculación fue propuesta por:", a: "C", opts: ["Erikson y Freud", "Atchley y Levinson", "Cummings y Henry", "Maslow y Rogers"] },
+    { q: "10. La teoría de la continuidad fue desarrollada por:", a: "A", opts: ["Atchley", "Cummings", "Erikson", "Maslow"] },
+    { q: "11. La disminución de agudeza visual se debe a:", a: "C", opts: ["Degeneración de retina", "Disminución del ojo", "Engrosamiento del cristalino", "Daño del nervio óptico"] },
+    { q: "12. La pérdida de tonos agudos en la audición se denomina:", a: "B", opts: ["Hipoacusia", "Presbiacusia", "Otitis", "Sordera conductiva"] },
+    { q: "13. La disminución de masa ósea favorece:", a: "B", opts: ["Luxaciones", "Fracturas", "Desgarros musculares", "Artritis"] }
+];
+
+let score = 0;
+const quizContainer = document.getElementById('quiz');
+const scoreBoard = document.getElementById('score-board');
+
+quizData.forEach((item, index) => {
+    const qDiv = document.createElement('div');
+    qDiv.className = 'question';
+    qDiv.innerHTML = `<p>${item.q}</p>`;
+    
+    const optDiv = document.createElement('div');
+    optDiv.className = 'options';
+    
+    const letters = ['A', 'B', 'C', 'D'];
+    item.opts.forEach((text, i) => {
+        const btn = document.createElement('button');
+        btn.innerText = `${letters[i]}) ${text}`;
+        btn.onclick = () => {
+            const allBtns = optDiv.querySelectorAll('button');
+            allBtns.forEach(b => b.classList.add('disabled'));
+            
+            if (letters[i] === item.a) {
+                btn.classList.add('correct');
+                score++;
+            } else {
+                btn.classList.add('wrong');
+                allBtns[letters.indexOf(item.a)].classList.add('correct');
+            }
+            scoreBoard.innerText = `Puntuación: ${score} / ${quizData.length}`;
+        };
+        optDiv.appendChild(btn);
+    });
+    
+    qDiv.appendChild(optDiv);
+    quizContainer.appendChild(qDiv);
+});
+</script>
+</body>
+</html>
